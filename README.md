@@ -2,6 +2,8 @@
 
 Neon Journal is a role-based blog platform with Clerk authentication, JWT-protected APIs, author/admin controls, moderation workflows, personalized feeds, and modern publishing features.
 
+🔗 Live Demo: https://blog.shrikrushna.me  
+
 ## Tech Stack
 
 - Frontend: React 19, Vite, React Router, Axios, React Hook Form, Bootstrap
