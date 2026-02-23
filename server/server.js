@@ -16,7 +16,8 @@ app.use(helmet({
 }));
 const allowedOrigins = [
     process.env.CLIENT_ORIGIN,
-    "https://neon-journal.vercel.app"
+    "https://neon-journal.vercel.app",
+    "https://blog.shrikrushna.me"
 ];
 
 app.use(cors({
