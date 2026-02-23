@@ -14,10 +14,26 @@ const isProduction = process.env.NODE_ENV === 'production';
 app.use(helmet({
     crossOriginResourcePolicy: { policy: 'cross-origin' }
 }));
+const allowedOrigins = [
+    process.env.CLIENT_ORIGIN,
+    "https://neon-journal.vercel.app"
+];
+
 app.use(cors({
-    origin: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
+    origin: function (origin, callback) {
+        if (!origin) return callback(null, true);
+
+        if (
+            allowedOrigins.includes(origin) ||
+            origin.includes("vercel.app")
+        ) {
+            callback(null, true);
+        } else {
+            callback(new Error("Not allowed by CORS"));
+        }
+    },
     credentials: true
-}))
+}));
 
 const limiter = rateLimit({
     windowMs: isProduction ? 15 * 60 * 1000 : 60 * 1000,
