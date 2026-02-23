@@ -1,0 +1,16 @@
+{
+  "name": "Neon Journal",
+  "short_name": "Neon",
+  "start_url": "/home",
+  "display": "standalone",
+  "background_color": "#f4f7fc",
+  "theme_color": "#1f6df2",
+  "description": "A modern community blog for writing and discovery",
+  "icons": [
+    {
+      "src": "/vite.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
